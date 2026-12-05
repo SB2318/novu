@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsValidLocale } from '@novu/application-generic';
-import { IsArray, IsBoolean, IsOptional, IsString } from 'class-validator';
+import { IsArray, IsBoolean, IsOptional } from 'class-validator';
 
 export class UpdateOrganizationSettingsDto {
   @ApiProperty({
@@ -25,6 +25,6 @@ export class UpdateOrganizationSettingsDto {
   })
   @IsOptional()
   @IsArray()
-  @IsString({ each: true }) // TODO: validate locales
+  @IsValidLocale({ each: true })
   targetLocales?: string[];
 }
